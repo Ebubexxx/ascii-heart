@@ -17,6 +17,7 @@ This repository explores the intersection of mathematics, programming, and digit
 | [Golden Koi II — The Mandala](./golden-koi-mandala) | A generative ASCII animation featuring golden and ivory koi, radial symmetry, and a luminous lotus. |
 | [Signal](./signal) | An ASCII animation exploring distance and contact through halftone rendering, glowing particles, and two approaching hands. |
 | [Sakura Tunnel](./sakura-tunnel) | An immersive procedural ASCII journey through a moonlit cherry blossom avenue, featuring glowing lanterns, torii gates, and drifting petals. |
+| [Spider Lily](./spider-lily) | A glowing red spider lily blooming over dark water, dissolving into embers in a seamless ASCII loop. |
 
 ## Technologies
 
