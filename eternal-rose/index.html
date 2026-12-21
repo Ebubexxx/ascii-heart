@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eternal Rose</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #090508;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    canvas {
+      width: min(92vw, 680px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      filter: drop-shadow(0 0 28px rgba(255, 55, 110, 0.35));
+    }
+  </style>
+</head>
+<body>
+  <canvas id="rose" width="900" height="900"></canvas>
+  <script>
+    const canvas = document.getElementById("rose");
+    const ctx = canvas.getContext("2d");
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2 + 25;
+    let t = 0;
+
+    function draw() {
+      t += 0.03;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Stem
+      ctx.strokeStyle = "#2f8f4e";
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + 40);
+      ctx.quadraticCurveTo(cx + 18, cy + 210, cx - 8, cy + 360);
+      ctx.stroke();
+
+      // Leaf
+      ctx.fillStyle = "#267340";
+      ctx.beginPath();
+      ctx.ellipse(cx + 55, cy + 225, 62, 24, -0.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Layered rose petals
+      const layers = 14;
+      for (let i = layers; i >= 1; i--) {
+        const progress = i / layers;
+        const radius = 38 + i * 19 + Math.sin(t * 2 + i * 0.4) * 4;
+        const petals = 6 + (i % 3);
+        const hue = 342 + progress * 16;
+        const light = 30 + progress * 34;
+
+        ctx.save();
+        ctx.translate(cx, cy - 35);
+        ctx.rotate(t * 0.25 * (i % 2 === 0 ? 1 : -1) + i * 0.5);
+        ctx.fillStyle = `hsl(${hue}, 88%, ${light}%)`;
+
+        ctx.beginPath();
+        for (let a = 0; a <= Math.PI * 2 + 0.05; a += 0.05) {
+          const lobe = 1 + 0.28 * Math.cos(petals * a);
+          const r = radius * lobe;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r * 0.86;
+          if (a === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = `hsla(${hue}, 95%, 72%, 0.35)`;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
